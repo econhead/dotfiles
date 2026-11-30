@@ -7,26 +7,29 @@
 config_version: 2
 settings:
   colors.webpage.darkmode.enabled:
-    economics.utoronto.ca: false
-    economics.utoronto.ca/osborne/index.html: false
     global: true
+  content.geolocation:
+    https://cisfapp.cisf.gov.in: true
   content.headers.user_agent:
-    global: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko)
-      Chrome/146.0.0.0 Safari/537.36
+    https://accounts.google.com/*: Mozilla/5.0 ({os_info}; rv:135.0) Gecko/20100101
+      Firefox/135.0
   content.javascript.clipboard:
-    https://chatgpt.com: access-paste
     https://github.com: access-paste
+    https://www.google.com: access-paste
     https://www.reddit.com: access-paste
+  content.media.audio_capture:
+    https://chatgpt.com: true
+  content.mouse_lock:
+    https://anisuge.tv: true
   content.notifications.enabled:
-    https://calendar.google.com: true
     https://web.whatsapp.com: true
     https://www.chess.com: true
     https://www.netflix.com: false
   content.register_protocol_handler:
-    https://calendar.google.com?cid=%25s: true
-  content.site_specific_quirks.enabled:
-    global: true
+    https://mail.google.com?extsrc=mailto&url=%25s: true
   statusbar.show:
-    global: always
+    global: never
   tabs.show:
     global: never
+  tabs.title.format:
+    global: '{current_title}'

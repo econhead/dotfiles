@@ -84,7 +84,15 @@ return {
       end,
     },
     input = { enabled = true },
-    picker = { enabled = true },
+    picker = {
+      enabled = true,
+      sources = {
+        files = { hidden = true },
+        grep = { hidden = true },
+        smart = { hidden = true },
+        explorer = { hidden = true },
+      },
+    },
     notifier = { enabled = true },
     quickfile = { enabled = true },
     scope = { enabled = true },

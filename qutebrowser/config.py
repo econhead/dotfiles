@@ -22,7 +22,7 @@ c.aliases = {
 # Auto-save Session
 c.auto_save.session = False
 
-# Widevine setup
+# # Widevine setup
 c.qt.args = [
     "widevine-path=/var/lib/widevine/WidevineCdm/_platform_specific/linux_arm64/libwidevinecdm.so",
 ]
@@ -32,7 +32,7 @@ config.set(
     "https://*.netflix.com/*",
 )
 ## Darkmode Settings
-c.colors.webpage.darkmode.enabled = True
+c.colors.webpage.darkmode.enabled = False
 c.colors.webpage.darkmode.policy.images = "never"
 c.colors.webpage.darkmode.algorithm = "lightness-cielab"
 config.set("colors.webpage.darkmode.enabled", False, "file://*")
@@ -61,12 +61,27 @@ c.completion.open_categories = [
 ]
 
 # Styles, cosmetics
-c.tabs.padding = {"top": 5, "bottom": 5, "left": 9, "right": 9}
+c.tabs.padding = {"top": 1, "bottom": 1, "left": 9, "right": 9}
 c.tabs.indicator.width = 0  # no tab indicators
-c.tabs.width = "7%"
+c.tabs.width = "5%"
+c.tabs.title.format = '{current_title}'
+c.tabs.favicons.show = 'always'
 
+# Adblocking
 c.content.blocking.enabled = True
-c.content.blocking.method = "hosts"
+c.content.blocking.method = "both"
+
+c.content.blocking.adblock.lists = [
+    "https://easylist.to/easylist/easylist.txt",
+    "https://easylist.to/easylist/easyprivacy.txt",
+    "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters.txt",
+    "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/privacy.txt",
+    "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/badware.txt",
+]
+
+c.content.blocking.hosts.lists = [
+    "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts",
+]
 
 c.editor.command = ["kitty", "nvim", "{file}", "-c", "normal {line}G{column0}l"]
 
@@ -78,10 +93,10 @@ c.tabs.position = "top"
 
 c.url.searchengines = {
     "DEFAULT": "https://www.google.com/search?hl=en&q={}",
-    "!aw": "https://wiki.archlinux.org/?search={}",
-    "!gh": "https://github.com/search?o=desc&q={}&s=stars",
-    "!yt": "https://www.youtube.com/results?search_query={}",
-    "!ch": "https://www.chatgpt.com/?q={}",
+    ";aw": "https://wiki.archlinux.org/?search={}",
+    ";gh": "https://github.com/search?o=desc&q={}&s=stars",
+    ";yt": "https://www.youtube.com/results?search_query={}",
+    ";ch": "https://www.chatgpt.com/?q={}",
 }
 
 # c.url.start_pages = ["https://www.google.com"]

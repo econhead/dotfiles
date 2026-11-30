@@ -4,6 +4,8 @@
     "logo": {
         "type": "kitty-direct",
         "source": "~/.config/fastfetch/logos/Anya-Forger-PNG-Isolated-File.png",
+        "width": 35,
+        "height": 13,
         "padding": {
             "top": 1,
             "right": 0
@@ -46,10 +48,14 @@
         {
             "key": "║ {#36} kernel  {#keys}║",
             "type": "kernel",
-            "format": "{release}"
+            "format": "{sysname} {release}"
         },
         {
-            "key": "║ {#32} shell   {#keys}║",
+            "key": "║ {#34}{icon} packages{#keys}║",
+            "type": "packages"
+        },
+        {
+          "key": "║ {#32} shell   {#keys}║",
             "type": "shell"
         },
         {
@@ -70,17 +76,13 @@
             "showPeCoreCount": true
         },
         {
-            "key": "║ {#32}󰢮 gpu     {#keys}║",
-            "type": "gpu"
-        },
-        {
             "key": "║ {#33} memory  {#keys}║",
             "type": "memory"
         },
         {
-            "key": "║ {#34}󰉉 disk    {#keys}║",
+            "key": "║ {#35} disk    {#keys}║",
             "type": "disk",
-            "folders": "/"
+            "folders": ["/"]
         },
         {
             "key": "╚═══════════╝",

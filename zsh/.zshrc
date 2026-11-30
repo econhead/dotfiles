@@ -39,8 +39,6 @@ alias eza="eza --color=always --long --git --no-filesize --icons=always --no-tim
 
 
 # ---- Zoxide (better cd) ----
-eval "$(zoxide init zsh)"
-
-alias cd='z'
+eval "$(zoxide init zsh --cmd cd)"
 
 export PATH="/opt/homebrew/opt/python@3.14/libexec/bin:$PATH"

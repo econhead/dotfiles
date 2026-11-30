@@ -31,18 +31,19 @@ esac
 export PATH="$HOME/.cargo/bin:$PATH"
 
 
-# # Show Fastfetch only in interactive shells, outside tmux
-# if [[ $- == *i* && -z "$TMUX" ]]; then
-#     fastfetch
-# fi
+# Show Fastfetch only in interactive shells, outside tmux
 
+if [[ $- == *i* && -z "$TMUX" ]]; then
+    fastfetch
+fi
+alias bim='nvim'
 alias vim='nvim'
-alias ls='eza --icons'
+alias le='eza --icons'
 alias ll='eza -lah --icons --git'
 alias lt='eza --tree --level=2 --icons=auto'
 alias ff='fastfetch'
 alias top='btop'
 
 eval "$(starship init bash)"
-eval "$(zoxide init bash)"
+eval "$(zoxide init bash --cmd cd)"
 export PATH="$HOME/.local/lib/npm/bin:$PATH"

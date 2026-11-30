@@ -1,21 +1,24 @@
-config_version = 15
+config_version = 20
 
 [bar]
 order = [ "default" ]
 
     [bar.default]
+    background_opacity = 0.74999998323619366
     border = "primary"
     capsule_padding = 5.0
     center = [ "date", "bar", "clock" ]
     contact_shadow = true
     end = [
-        "bar_3",
+        "bar_6",
         "bar_4",
-        "group:g1",
+        "cpu",
+        "ram",
         "notifications",
         "clipboard",
         "volume",
         "bluetooth",
+        "bar_5",
         "network",
         "battery",
         "session"
@@ -26,35 +29,27 @@ order = [ "default" ]
     position = "left"
     radius_bottom_left = 0
     radius_top_left = 0
-    start = [ "control-center", "bar_2", "group:g2", "workspaces", "media", "audio_visualizer" ]
-    thickness = 30
+    start = [ "control-center", "bar_2", "group:g2", "workspaces", "media", "audio_visualizer", "soundcore" ]
+    thickness = 26
 
         [bar.default.dead_zone.actions]
         back = "bar-show"
+
+        [bar.default.monitor.DP-1]
+
+        [bar.default.monitor.eDP-1]
 
         [[bar.default.capsule_group]]
         accordion = false
         accordion_direction = "end"
         border = "primary"
         border_width = 0.0
-        enabled = true
-        fill = "surface_variant"
+        enabled = false
+        fill = "surface_container"
         id = "g2"
         members = [ "wallpaper", "wallhaven", "mpvpaper" ]
         opacity = 1.0
         padding = 0.0
-
-        [[bar.default.capsule_group]]
-        accordion = false
-        accordion_direction = "end"
-        border = ""
-        border_width = 1.0
-        enabled = true
-        fill = "surface_variant"
-        id = "g1"
-        members = [ "cpu", "ram", "network_tx", "network_rx" ]
-        opacity = 1.0
-        padding = 5.0
 
 [battery]
 warning_threshold = 25
@@ -89,10 +84,9 @@ widget_order = []
     [desktop_widgets.widget]
 
 [dock]
-background_opacity = 0.74999998323619366
+background_opacity = 0.4999999888241291
 border = "primary"
 cross_axis_padding = 0
-enabled = true
 icon_size = 25
 item_spacing = 4
 launcher_icon = "math-function"
@@ -109,7 +103,7 @@ enabled = true
 
 [idle]
 behavior_order = [ "screen-off", "lock", "lock-and-suspend" ]
-enabled = true
+enabled = false
 
     [idle.behavior.lock]
     action = "lock"
@@ -131,17 +125,81 @@ auto_locate = true
 
 [lockscreen]
 blur_intensity = 0.099999997764825821
+enabled = false
+lock_before_suspend = false
 tint_intensity = 0.4999999888241291
 
 [lockscreen_widgets]
 enabled = true
 schema_version = 2
-widget_order = [ "lockscreen-login-box@eDP-1", "lockscreen-widget-0000000000000001", "lockscreen-widget-0000000000000002" ]
+widget_order = [
+    "lockscreen-login-box@DP-1",
+    "lockscreen-login-box@eDP-1",
+    "lockscreen-widget-0000000000000001",
+    "lockscreen-widget-0000000000000002",
+    "lockscreen-login-box@Unknown-1"
+]
 
     [lockscreen_widgets.grid]
     cell_size = 16
     major_interval = 4
     visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 960.00006103515625
+    cy = 788.79998779296875
+    output = "DP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@Unknown-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 800.0
+    cy = 818.0
+    output = "Unknown-1"
+    placement_height = 1000.0
+    placement_width = 1600.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@Unknown-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
 
     [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
     box_height = 196.0
@@ -155,7 +213,7 @@ widget_order = [ "lockscreen-login-box@eDP-1", "lockscreen-widget-00000000000000
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
         center_password_text = false
@@ -166,6 +224,7 @@ widget_order = [ "lockscreen-login-box@eDP-1", "lockscreen-widget-00000000000000
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
         show_weather = true
@@ -210,6 +269,15 @@ background_opacity = 0.4999999888241291
     [osd.kinds]
     media = false
 
+[plugin_settings."gcap0n1/f1"]
+favorite_team = "red_bull"
+live_source = "f1_feed"
+panel_placement = "floating"
+
+[plugin_settings."gitgxldf1sh/proton-wireguard"]
+favorite_countries = [ "CH", "NL", "US", "UK", "JP" ]
+panel_placement = "floating"
+
 [plugin_settings."icefish/phone-connect"]
 battery_display = "hidden"
 enable_charging_animation = false
@@ -232,6 +300,7 @@ download_dir = "/home/econhead/Pictures/wallpapers/aenami"
 
 [plugin_settings."riversyx/noctaproton-vpn"]
 panel_placement = "floating"
+traffic_monitoring = false
 
 [plugin_settings."yngwe/wallpaperCarousel"]
 wallpaperDirectory = "/home/econhead/Pictures/wallpapers/aenami"
@@ -245,7 +314,10 @@ enabled = [
     "noctalia/wallhaven",
     "noctalia/screen_recorder",
     "noctalia/mpvpaper",
-    "riversyx/noctaproton-vpn"
+    "gitgxldf1sh/proton-wireguard",
+    "noctalia/wallpaper_depth",
+    "sankity/soundcore-buds",
+    "gcap0n1/f1"
 ]
 
 [shell]
@@ -272,15 +344,28 @@ settings_window_translucent = true
     transparency_mode = "glass"
     wallpaper_placement = "floating"
 
-    [shell.screen_corners]
-    size = 16
-
     [shell.screenshot]
     confirm_region = true
     directory = "/home/econhead/Pictures/Screenshots"
 
     [shell.session]
     grid_columns = 5
+
+        [[shell.session.actions]]
+        action = "lock"
+        command = "/home/econhead/.local/share/quickshell-lockscreen/lock.sh material-you-dark"
+
+        [[shell.session.actions]]
+        action = "logout"
+
+        [[shell.session.actions]]
+        action = "lock_and_suspend"
+
+        [[shell.session.actions]]
+        action = "reboot"
+
+        [[shell.session.actions]]
+        action = "shutdown"
 
     [shell.window_switcher]
     mru = true
@@ -303,13 +388,19 @@ wallpaper_scheme = "m3-tonal-spot"
 directory = "/home/econhead/Pictures/wallpapers"
 
     [wallpaper.default]
-    path = "/home/econhead/Pictures/wallpapers/aenami/vagabond.jpg"
+    path = "/home/econhead/Pictures/wallpapers/aenami/wallhaven-zpvvkg_2560x1600.png"
 
     [wallpaper.last]
-    path = "/home/econhead/Pictures/wallpapers/aenami/vagabond.jpg"
+    path = "/home/econhead/Pictures/wallpapers/aenami/wallhaven-zpvvkg_2560x1600.png"
+
+    [wallpaper.monitors.DP-1]
+    path = "/home/econhead/Pictures/wallpapers/aenami/wall.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/econhead/Pictures/wallpapers/aenami/vagabond.jpg"
+    path = "/home/econhead/Pictures/wallpapers/aenami/wallhaven-zpvvkg_2560x1600.png"
+
+[widget.audio_visualizer]
+scale = 1.5
 
 [widget.bar]
 capsule = true
@@ -322,20 +413,24 @@ enabled = false
 scale = 1.1500000000000001
 type = "icefish/phone-connect:bar"
 
-[widget.bar_3]
-type = "riversyx/noctaproton-vpn:bar"
-
 [widget.bar_4]
 type = "icefish/phone-connect:bar"
 
-[widget.bluetooth]
-enabled = false
+[widget.bar_5]
+type = "gitgxldf1sh/proton-wireguard:bar"
+
+[widget.bar_6]
+capsule = false
+capsule_radius = "auto"
+font_scale = 0.70000000000000007
+type = "gcap0n1/f1:bar"
 
 [widget.clock]
+anchor = true
 format = "{:%I:%M:%p}"
 
 [widget.control-center]
-capsule = true
+capsule = false
 capsule_border_width = 0.5
 capsule_padding = 1
 glyph = "function"
@@ -344,6 +439,9 @@ scale = 1.4500000000000002
 
 [widget.cpu]
 capsule_padding = 10
+
+[widget.date]
+font_scale = 0.90000000000000002
 
 [widget.launcher]
 enabled = false
@@ -363,19 +461,6 @@ type = "noctalia/mpvpaper:mpvpaper"
 [widget.network]
 font_scale = 0.90000000000000002
 show_label = false
-vpn_status = "hidden"
-
-[widget.network_rx]
-capsule_padding = 10
-enabled = false
-network_speed_compact = true
-visualization = "none"
-
-[widget.network_tx]
-capsule_padding = 10
-enabled = false
-network_speed_compact = true
-visualization = "none"
 
 [widget.ram]
 font_scale = 0.90000000000000002
@@ -387,6 +472,12 @@ capsule_border = "primary"
 capsule_radius = "auto"
 icon_color = "error"
 scale = 0.85000000000000009
+
+[widget.soundcore]
+enable_scroll = false
+enabled = false
+hide_when_disconnected = false
+type = "sankity/soundcore-buds:soundcore"
 
 [widget.tray]
 enabled = false
