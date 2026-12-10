@@ -8,7 +8,7 @@ opt.cursorline = false
 opt.signcolumn = "yes"
 opt.termguicolors = true
 opt.laststatus = 0
-opt.ruler = false
+opt.ruler = true
 
 -- Editing
 opt.expandtab = true

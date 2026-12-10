@@ -277,6 +277,7 @@ panel_placement = "floating"
 [plugin_settings."gitgxldf1sh/proton-wireguard"]
 favorite_countries = [ "CH", "NL", "US", "UK", "JP" ]
 panel_placement = "floating"
+panel_position = "bottom_left"
 
 [plugin_settings."icefish/phone-connect"]
 battery_display = "hidden"
@@ -388,16 +389,16 @@ wallpaper_scheme = "m3-tonal-spot"
 directory = "/home/econhead/Pictures/wallpapers"
 
     [wallpaper.default]
-    path = "/home/econhead/Pictures/wallpapers/aenami/wallhaven-zpvvkg_2560x1600.png"
+    path = "/home/econhead/Pictures/wallpapers/aenami/wallhaven-xeev5d_2560x1600.png"
 
     [wallpaper.last]
-    path = "/home/econhead/Pictures/wallpapers/aenami/wallhaven-zpvvkg_2560x1600.png"
+    path = "/home/econhead/Pictures/wallpapers/aenami/wallhaven-xeev5d_2560x1600.png"
 
     [wallpaper.monitors.DP-1]
-    path = "/home/econhead/Pictures/wallpapers/aenami/wall.jpg"
+    path = "/home/econhead/Pictures/wallpapers/aenami/classroom.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/econhead/Pictures/wallpapers/aenami/wallhaven-zpvvkg_2560x1600.png"
+    path = "/home/econhead/Pictures/wallpapers/aenami/wallhaven-xeev5d_2560x1600.png"
 
 [widget.audio_visualizer]
 scale = 1.5
@@ -470,6 +471,7 @@ stat = "ram_pct"
 capsule = true
 capsule_border = "primary"
 capsule_radius = "auto"
+enabled = false
 icon_color = "error"
 scale = 0.85000000000000009
 

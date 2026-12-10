@@ -11,37 +11,37 @@
 # - Outline colors for borders and separators
 
 # Base Surface Colors
-surface = "#19120c"
-surface_dim = "#19120c"
-surface_bright = "#403830"
-surface_container = "#261e18"
-surface_container_low = "#211a14"
-surface_container_lowest = "#130d07"
-surface_container_high = "#302921"
-surface_container_highest = "#3c332c"
-surface_variant = "#51453a"
+surface = "#191113"
+surface_dim = "#191113"
+surface_bright = "#413739"
+surface_container = "#261d1f"
+surface_container_low = "#22191b"
+surface_container_lowest = "#140c0e"
+surface_container_high = "#31282a"
+surface_container_highest = "#3c3234"
+surface_variant = "#514346"
 
 # Foreground Colors
-on_surface = "#efe0d5"
-on_surface_variant = "#d5c3b5"
+on_surface = "#efdfe1"
+on_surface_variant = "#d6c2c5"
 
 # Primary Colors
-primary = "#fcb975"
-on_primary = "#4a2800"
-primary_container = "#693c00"
-on_primary_container = "#ffdcbd"
+primary = "#ffb1c6"
+on_primary = "#551d31"
+primary_container = "#703347"
+on_primary_container = "#ffd9e1"
 
 # Secondary Colors
-secondary = "#e1c1a4"
-on_secondary = "#402c18"
-secondary_container = "#59422c"
-on_secondary_container = "#ffdcbe"
+secondary = "#e3bdc6"
+on_secondary = "#422930"
+secondary_container = "#5b3f47"
+on_secondary_container = "#ffd9e1"
 
 # Tertiary Colors
-tertiary = "#c0cc9a"
-on_tertiary = "#2a3410"
-tertiary_container = "#404b24"
-on_tertiary_container = "#dce8b4"
+tertiary = "#eebd93"
+on_tertiary = "#47290b"
+tertiary_container = "#613f1f"
+on_tertiary_container = "#ffdcc0"
 
 # Error Colors
 error = "#ffb4ab"
@@ -50,13 +50,13 @@ error_container = "#93000a"
 on_error_container = "#ffdad6"
 
 # Outline Colors
-outline = "#9d8e81"
-outline_variant = "#51453a"
+outline = "#9e8c90"
+outline_variant = "#514346"
 
 # Special Colors
-inverse_surface = "#efe0d5"
-inverse_on_surface = "#372f28"
-inverse_primary = "#855318"
+inverse_surface = "#efdfe1"
+inverse_on_surface = "#382e30"
+inverse_primary = "#8c4a5f"
 
 # Utility function to convert a #rrggbb hex color to an rgba() string with transparency.
 def hex_to_rgba(hex_color, alpha):

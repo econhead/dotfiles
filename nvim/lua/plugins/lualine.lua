@@ -1,14 +1,14 @@
 return {
   {
     "nvim-lualine/lualine.nvim",
-    enabled = true,
+    enabled = false,
     event = "VeryLazy",
     opts = {
       options = {
         icons_enabled = true,
         theme = "auto",
         component_separators = "|",
-        section_separators = { left = "", right = "" },
+        section_separators = { left = "", right = "" },
       },
     },
   },

@@ -19,6 +19,7 @@ settings:
     https://www.reddit.com: access-paste
   content.media.audio_capture:
     https://chatgpt.com: true
+    https://web.whatsapp.com: true
   content.mouse_lock:
     https://anisuge.tv: true
   content.notifications.enabled:

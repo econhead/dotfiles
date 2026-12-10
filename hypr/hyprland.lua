@@ -126,6 +126,13 @@ hl.animation({ leaf = "workspacesIn", enabled = true, speed = 1.21, bezier = "al
 hl.animation({ leaf = "workspacesOut", enabled = true, speed = 1.94, bezier = "almostLinear", style = "fade" })
 hl.animation({ leaf = "zoomFactor", enabled = true, speed = 7, bezier = "quick" })
 
+hl.layer_rule({
+  match = {
+    namespace = "^logout_dialog$",
+  },
+  blur = true,
+  ignore_alpha = 0.1,
+})
 
 hl.config({
   dwindle = {

@@ -63,8 +63,8 @@ hl.bind(
 )
 
 hl.bind(
-  mainMod .. " + SHIFT + z",
-  hl.dsp.exec_cmd("noctalia msg panel-toggle session")
+  mainMod .. " + SHIFT + Escape",
+  hl.dsp.exec_cmd("wlogout -b 5 -c 12 -T 420 -B 420 -L 250 -R 250")
 )
 
 

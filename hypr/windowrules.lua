@@ -160,6 +160,15 @@ hl.layer_rule({
 
 })
 
+-- Wlogout background blur
+hl.layer_rule({
+  match = {
+    namespace = "^logout_dialog$",
+  },
+  blur = true,
+  ignore_alpha = 0.1,
+})
+
 hl.window_rule {
   match = {
     class = "^org.qutebrowser.qutebrowser$",
