@@ -2,7 +2,7 @@ local hl          = hl
 local terminal    = "kitty"
 local fileManager = "dolphin"
 local menu        = "noctalia msg panel-toggle launcher"
-
+local messenger   = "whatsie"
 local mainMod     = "ALT" -- Sets "Windows" key as main modifier
 
 -- Noctalia
@@ -63,7 +63,7 @@ hl.bind(
 )
 
 hl.bind(
-  mainMod .. " + SHIFT + Escape",
+  mainMod .. " + Escape",
   hl.dsp.exec_cmd("wlogout -b 5 -c 12 -T 420 -B 420 -L 250 -R 250")
 )
 
@@ -76,15 +76,24 @@ hl.bind(
   mainMod .. "+ SHIFT + B",
   hl.dsp.exec_cmd("noctalia msg bar-toggle")
 )
+hl.bind(
+  mainMod .. "+ W",
+  hl.dsp.exec_cmd("zapfast")
+)
 
+
+hl.bind(
+  mainMod .. "+ M",
+  hl.dsp.exec_cmd("spotifast")
+)
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
 
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(terminal))
 local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())
 
 -- closeWindowBind:set_enabled(false)
-hl.bind(mainMod .. " + M",
-  hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
+-- hl.bind(mainMod .. " + M",
+--   hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + F", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(menu))
@@ -117,7 +126,7 @@ hl.bind(
   mainMod .. " + G",
   hl.dsp.exec_cmd("/usr/bin/chatgpt --ozone-platform=wayland")
 )
-hl.bind(mainMod .. " + w", hl.dsp.exec_cmd("noctalia msg plugin yngwe/wallpaperCarousel:service all toggle"))
+hl.bind(mainMod .. " +SHIFT + W", hl.dsp.exec_cmd("noctalia msg plugin yngwe/wallpaperCarousel:service all toggle"))
 
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
@@ -149,8 +158,8 @@ hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ to
   { locked = true, repeating = true })
 hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
   { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"), { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"), { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 1%+"), { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 1%-"), { locked = true, repeating = true })
 
 -- Keyboard backlight
 hl.bind(

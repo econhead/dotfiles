@@ -389,16 +389,16 @@ wallpaper_scheme = "m3-tonal-spot"
 directory = "/home/econhead/Pictures/wallpapers"
 
     [wallpaper.default]
-    path = "/home/econhead/Pictures/wallpapers/aenami/wallhaven-xeev5d_2560x1600.png"
+    path = "/home/econhead/Pictures/wallpapers/wallhaven-4dm67l_1920x1080.png"
 
     [wallpaper.last]
-    path = "/home/econhead/Pictures/wallpapers/aenami/wallhaven-xeev5d_2560x1600.png"
+    path = "/home/econhead/Pictures/wallpapers/wallhaven-4dm67l_1920x1080.png"
 
     [wallpaper.monitors.DP-1]
-    path = "/home/econhead/Pictures/wallpapers/aenami/classroom.jpg"
+    path = "/home/econhead/Pictures/wallpapers/wallhaven-4dm67l_1920x1080.png"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/econhead/Pictures/wallpapers/aenami/wallhaven-xeev5d_2560x1600.png"
+    path = "/home/econhead/Pictures/wallpapers/wallhaven-4dm67l_1920x1080.png"
 
 [widget.audio_visualizer]
 scale = 1.5

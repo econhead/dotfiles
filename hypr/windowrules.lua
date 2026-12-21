@@ -2,11 +2,6 @@
 ---- WINDOWS AND WORKSPACES ----
 --------------------------------
 
--- See https://wiki.hypr.land/Configuring/Basics/Window-Rules/
--- and https://wiki.hypr.land/Configuring/Basics/Workspace-Rules/
-
--- Example window rules that are useful
-
 local suppressMaximizeRule = hl.window_rule({
   -- Ignore maximize requests from all apps. You'll probably like this.
   name           = "suppress-maximize-events",
@@ -30,14 +25,6 @@ hl.window_rule({
 
   no_focus = true,
 })
-
--- Layer rules also return a handle.
--- local overlayLayerRule = hl.layer_rule({
---     name  = "no-anim-overlay",
---     match = { namespace = "^my-overlay$" },
---     no_anim = true,
--- })
--- overlayLayerRule:set_enabled(false)
 
 -- Hyprland-run windowrule
 hl.window_rule({
@@ -82,13 +69,13 @@ hl.window_rule({
   workspace = "7",
 })
 
--- hl.window_rule({
---   name = "qutebrowser",
---   match = {
---     class = "^org.qutebrowser.qutebrowser$",
---   },
---   workspace = "1",
--- })
+hl.window_rule({
+  name = "qutebrowser",
+  match = {
+    class = "^org.qutebrowser.qutebrowser$",
+  },
+  workspace = "1",
+})
 
 hl.config({
   xwayland = {
@@ -96,8 +83,8 @@ hl.config({
   },
 })
 
--- BenQ: workspaces 1–9
-for i = 1, 8 do
+-- BenQ: workspaces 1–7
+for i = 1, 7 do
   hl.workspace_rule({
     workspace  = tostring(i),
     persistent = true,
@@ -106,7 +93,14 @@ for i = 1, 8 do
   })
 end
 
--- Macbook workspace 0
+-- Macbook workspace 8 and 9
+hl.workspace_rule({
+  workspace  = "8",
+  persistent = true,
+  monitor    = "eDP-1",
+  default    = true,
+})
+
 hl.workspace_rule({
   workspace  = "9",
   persistent = true,
@@ -188,4 +182,15 @@ hl.window_rule({
   name = "cliamp-workspace",
   match = { class = "^cliamp$" },
   workspace = "9",
+})
+
+hl.window_rule({
+  name = "spotifast-workspace",
+  match = { class = "^spotifast$" },
+  workspace = "8",
+})
+hl.window_rule({
+  name = "zapfast-workspace",
+  match = { class = "^zapfast$" },
+  workspace = "8",
 })

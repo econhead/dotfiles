@@ -7,6 +7,7 @@ config.source("noctalia/colors.py")
 c.window.transparent = True
 c.scrolling.bar = "never"
 c.scrolling.smooth = True
+c.new_instance_open_target = "tab"
 
 c.url.start_pages = ["file:///home/econhead/.config/qutebrowser/startpage/index.html"]
 c.url.default_page = "file:///home/econhead/.config/qutebrowser/startpage/index.html"
@@ -64,8 +65,8 @@ c.completion.open_categories = [
 c.tabs.padding = {"top": 1, "bottom": 1, "left": 9, "right": 9}
 c.tabs.indicator.width = 0  # no tab indicators
 c.tabs.width = "5%"
-c.tabs.title.format = '{current_title}'
-c.tabs.favicons.show = 'always'
+c.tabs.title.format = "{current_title}"
+c.tabs.favicons.show = "always"
 
 # Adblocking
 c.content.blocking.enabled = True
