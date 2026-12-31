@@ -140,3 +140,6 @@ blur_optimized = false
 enabled = true
 delay_ms = 500
 action = "overview-open"
+
+[environment]
+PATH = "/home/econhead/.local/lib/npm/bin:/home/econhead/.local/bin:/usr/local/bin:/usr/bin"

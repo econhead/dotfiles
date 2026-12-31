@@ -380,7 +380,7 @@ settings_window_translucent = true
 
     [shell.launcher]
     categories = false
-    show_app_origin_indicator = false
+    layout = "simple"
 
         [shell.launcher.providers.emoji]
         global = false
