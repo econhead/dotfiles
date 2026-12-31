@@ -4,6 +4,9 @@ files = ["kbinds.toml"]
 [include.optional]
 files = ["noctalia.toml"]
 
+[colors]
+backdrop = "#000000FF"
+
 [general]
 autostart = ["noctalia"]
 xwayland = true
@@ -13,29 +16,33 @@ show_cheatsheet = false
 mode = "1920x1080@100"
 position = [0, 0]
 scale = 1
-vrr = "fullscreen"
-hdr = "auto"
-sdr_transfer = "gamma22" # Or "srgb" for piecewise SDR decoding in HDR.
-color_profile = "edid" # Or an ICC path. sdr_gamut = "srgb" enables SDR LUT mapping and optional vcgt calibration.
-sdr_gamut = "srgb" # Map untagged SDR into the panel gamut; "native" stages no mapping.
+workspaces = ["1", "2", "3", "4", "5", "6", "7"]
 
 [output.eDP-1]
 mode = "2560x1600@60"
 position = [1920, 40]
 scale = 1.6
-workspaces = "global"
-vrr = "fullscreen"
-hdr = "auto"
-sdr_transfer = "gamma22" # Or "srgb" for piecewise SDR decoding in HDR.
-color_profile = "edid" # Or an ICC path. sdr_gamut = "srgb" enables SDR LUT mapping and optional vcgt calibration.
-sdr_gamut = "srgb" # Map untagged SDR into the panel gamut; "native" stages no mapping.
+workspaces = ["8", "9"]
 
 [appearance]
 prefer_no_csd = true
 border_width = 1
+corner_radius = 5
+
+[appearance.title_bar]
+mode = "off"
 
 [appearance.blur]
+enabled = true
+optimized = true
 radius = 3
+passes = 3
+
+[appearance.shadow]
+enabled = true
+softness = 4
+offset_x = 0
+offset_y = 0
 
 [input.keyboard]
 numlock_toggle = true
@@ -44,9 +51,16 @@ numlock_toggle = true
 tap = true
 natural_scroll = true
 
+[input.cursor]
+theme = "Bibata-Modern-Amber"
+size = 24
+
+[input.focus]
+follows_mouse = "sloppy"
+
 [layout]
 gap = 3
-# mode = "scrolling" # "scrolling", "dwindle", "master", or "stacking".
+mode = "scrolling"
 extent_presets = [0.333, 0.5, 0.667]
 
 [layout.struts]
@@ -56,7 +70,8 @@ left = 40
 right = 40
 
 [layout.scrolling]
-default_extent_fraction = 0.7
+default_extent_fraction = 0.9
+# center_focused = "always"
 
 [[window_rule]]
 blur = true
@@ -99,6 +114,16 @@ opacity = 1.0
 [[window_rule]]
 match.is_focused = false
 opacity = 0.9
+
+[[window_rule]]
+match.app_id = "^org.qutebrowser.qutebrowser$"
+opacity = 0.9
+
+[[workspace]]
+index = 2
+layout.mode = "dwindle"
+layout.dwindle.preserve_split = true
+layout.dwindle.new_toward_cursor = false
 
 [[layer_rule]]
 match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"

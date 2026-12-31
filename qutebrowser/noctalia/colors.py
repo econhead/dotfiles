@@ -14,34 +14,34 @@
 surface = "#1a1111"
 surface_dim = "#1a1111"
 surface_bright = "#423736"
-surface_container = "#271d1d"
-surface_container_low = "#221919"
-surface_container_lowest = "#140c0c"
+surface_container = "#271d1c"
+surface_container_low = "#231919"
+surface_container_lowest = "#140c0b"
 surface_container_high = "#322827"
-surface_container_highest = "#3d3232"
-surface_variant = "#524343"
+surface_container_highest = "#3d3231"
+surface_variant = "#534342"
 
 # Foreground Colors
-on_surface = "#f0dede"
-on_surface_variant = "#d7c1c1"
+on_surface = "#f1dedd"
+on_surface_variant = "#d8c2bf"
 
 # Primary Colors
-primary = "#ffb3b3"
-on_primary = "#561d20"
-primary_container = "#733335"
-on_primary_container = "#ffdad9"
+primary = "#ffb3ad"
+on_primary = "#571e1b"
+primary_container = "#733330"
+on_primary_container = "#ffdad7"
 
 # Secondary Colors
-secondary = "#e6bdbc"
-on_secondary = "#442929"
-secondary_container = "#5d3f3f"
-on_secondary_container = "#ffdad9"
+secondary = "#e7bdb9"
+on_secondary = "#442927"
+secondary_container = "#5d3f3d"
+on_secondary_container = "#ffdad7"
 
 # Tertiary Colors
-tertiary = "#e5c18d"
-on_tertiary = "#422c05"
-tertiary_container = "#5b421a"
-on_tertiary_container = "#ffddae"
+tertiary = "#e1c28c"
+on_tertiary = "#402d04"
+tertiary_container = "#594319"
+on_tertiary_container = "#ffdea6"
 
 # Error Colors
 error = "#ffb4ab"
@@ -50,13 +50,13 @@ error_container = "#93000a"
 on_error_container = "#ffdad6"
 
 # Outline Colors
-outline = "#a08c8c"
-outline_variant = "#524343"
+outline = "#a08c8a"
+outline_variant = "#534342"
 
 # Special Colors
-inverse_surface = "#f0dede"
-inverse_on_surface = "#382e2e"
-inverse_primary = "#8f4a4b"
+inverse_surface = "#f1dedd"
+inverse_on_surface = "#382e2d"
+inverse_primary = "#904a46"
 
 # Utility function to convert a #rrggbb hex color to an rgba() string with transparency.
 def hex_to_rgba(hex_color, alpha):

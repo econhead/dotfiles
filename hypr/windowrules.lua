@@ -91,7 +91,14 @@ for i = 1, 9 do
     default    = (i == 1),
   })
 end
-
+hl.on("hyprland.start", function()
+  hl.timer(function()
+    hl.dispatch(hl.dsp.focus({ workspace = 1 }))
+  end, {
+    timeout = 1500,
+    type = "oneshot",
+  })
+end)
 -- Macbook workspace 8 and 9
 hl.workspace_rule({
   workspace  = "8",
@@ -104,7 +111,7 @@ hl.workspace_rule({
   workspace  = "9",
   persistent = true,
   monitor    = "eDP-1",
-  default    = true,
+  default    = false,
 })
 
 hl.window_rule({
