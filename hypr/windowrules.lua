@@ -9,7 +9,7 @@ local suppressMaximizeRule = hl.window_rule({
 
   suppress_event = "maximize",
 })
--- suppressMaximizeRule:set_enabled(false)
+suppressMaximizeRule:set_enabled(true)
 
 hl.window_rule({
   -- Fix some dragging issues with XWayland
@@ -84,11 +84,10 @@ hl.config({
 })
 
 -- BenQ: workspaces 1–7
-for i = 1, 7 do
+for i = 1, 9 do
   hl.workspace_rule({
     workspace  = tostring(i),
     persistent = true,
-    monitor    = "DP-1",
     default    = (i == 1),
   })
 end
@@ -106,20 +105,6 @@ hl.workspace_rule({
   persistent = true,
   monitor    = "eDP-1",
   default    = true,
-})
-
--- MacBook Air (eDP-1)
-hl.workspace_rule({
-  workspace = "m[eDP-1]",
-  gaps_in = 3,
-  gaps_out = { top = 33, right = 32, bottom = 33, left = 32 },
-})
-
--- BenQ external monitor (DP-1)
-hl.workspace_rule({
-  workspace = "m[DP-1]",
-  gaps_in = 3,
-  gaps_out = { top = 27, right = 27, bottom = 27, left = 27 },
 })
 
 hl.window_rule({

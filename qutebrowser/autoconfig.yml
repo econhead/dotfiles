@@ -7,7 +7,7 @@
 config_version: 2
 settings:
   colors.webpage.darkmode.enabled:
-    global: false
+    global: true
   content.geolocation:
     https://cisfapp.cisf.gov.in: true
   content.headers.user_agent:
@@ -29,7 +29,7 @@ settings:
   content.register_protocol_handler:
     https://mail.google.com?extsrc=mailto&url=%25s: true
   statusbar.show:
-    global: always
+    global: never
   tabs.show:
     global: never
   tabs.title.format:

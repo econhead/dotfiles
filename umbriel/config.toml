@@ -1,0 +1,117 @@
+[include]
+files = ["kbinds.toml"]
+
+[include.optional]
+files = ["noctalia.toml"]
+
+[general]
+autostart = ["noctalia"]
+xwayland = true
+show_cheatsheet = false
+
+[output.DP-1]
+mode = "1920x1080@100"
+position = [0, 0]
+scale = 1
+vrr = "fullscreen"
+hdr = "auto"
+sdr_transfer = "gamma22" # Or "srgb" for piecewise SDR decoding in HDR.
+color_profile = "edid" # Or an ICC path. sdr_gamut = "srgb" enables SDR LUT mapping and optional vcgt calibration.
+sdr_gamut = "srgb" # Map untagged SDR into the panel gamut; "native" stages no mapping.
+
+[output.eDP-1]
+mode = "2560x1600@60"
+position = [1920, 40]
+scale = 1.6
+workspaces = "global"
+vrr = "fullscreen"
+hdr = "auto"
+sdr_transfer = "gamma22" # Or "srgb" for piecewise SDR decoding in HDR.
+color_profile = "edid" # Or an ICC path. sdr_gamut = "srgb" enables SDR LUT mapping and optional vcgt calibration.
+sdr_gamut = "srgb" # Map untagged SDR into the panel gamut; "native" stages no mapping.
+
+[appearance]
+prefer_no_csd = true
+border_width = 1
+
+[appearance.blur]
+radius = 3
+
+[input.keyboard]
+numlock_toggle = true
+
+[input.touchpad]
+tap = true
+natural_scroll = true
+
+[layout]
+gap = 3
+# mode = "scrolling" # "scrolling", "dwindle", "master", or "stacking".
+extent_presets = [0.333, 0.5, 0.667]
+
+[layout.struts]
+top = 40
+bottom = 40
+left = 40
+right = 40
+
+[layout.scrolling]
+default_extent_fraction = 0.7
+
+[[window_rule]]
+blur = true
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.Noctalia$"
+default_floating = true
+default_floating_size_px = { width = 1020, height = 900 }
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielSharePicker$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielShortcuts$"
+default_floating = true
+default_floating_size_px = { width = 940, height = 640 }
+
+[[window_rule]]
+match.title = "^(Picture-in-Picture|Picture in picture)$"
+default_floating = true
+default_maximize = false
+default_position = { x = 20, y = 20, anchor = "bottom_right" }
+# Uncomment both to keep focus on your current window when Picture-in-Picture opens or requests activation.
+# default_focused = false
+# focus_on_activate = false
+
+[[window_rule]]
+match.title = "^notificationtoasts_.+_desktop"
+default_position = { x = 0, y = 0, anchor = "bottom_right" }
+default_focused = false
+default_pinned = true
+
+
+[[window_rule]]
+match.is_focused = true
+opacity = 1.0
+
+[[window_rule]]
+match.is_focused = false
+opacity = 0.9
+
+[[layer_rule]]
+match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
+blur = true
+blur_ignore_alpha = 0.4
+blur_popups = true
+
+[[layer_rule]]
+match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
+blur_optimized = false
+
+
+[hot_corners.top_left]
+enabled = true
+delay_ms = 500
+action = "overview-open"

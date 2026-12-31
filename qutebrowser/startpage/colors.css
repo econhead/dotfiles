@@ -1,10 +1,10 @@
 /* Noctalia startpage colors - auto-generated from matugen color schemes */
 :root {
-  --color-bg: #19120c;
-  --color-fg: #efe0d6;
-  --color-primary: #ffb77b;
-  --color-secondary: #e3c0a6;
-  --color-tertiary: #c4cb97;
-  --color-link-visited: #d6c3b6;
+  --color-bg: #1a1111;
+  --color-fg: #f0dede;
+  --color-primary: #ffb3b3;
+  --color-secondary: #e6bdbc;
+  --color-tertiary: #e5c18d;
+  --color-link-visited: #d7c1c1;
   --cat-filter: none;
 }

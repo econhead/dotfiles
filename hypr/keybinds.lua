@@ -1,8 +1,7 @@
 local hl          = hl
 local terminal    = "kitty"
-local fileManager = "dolphin"
+local fileManager = "luciole"
 local menu        = "noctalia msg panel-toggle launcher"
-local messenger   = "whatsie"
 local mainMod     = "ALT" -- Sets "Windows" key as main modifier
 
 -- Noctalia
@@ -10,64 +9,51 @@ hl.bind(
   mainMod .. " + SHIFT + R",
   hl.dsp.exec_cmd("noctalia msg plugin noctalia/screen_recorder:service all toggle")
 )
-
 hl.bind(
   mainMod .. " + SHIFT+ Q",
   hl.dsp.exec_cmd("systemctl suspend")
 )
-
 hl.bind(
   mainMod .. " + Q",
   hl.dsp.exec_cmd("loginctl lock-session")
 )
-
 hl.bind(
   mainMod .. " + SHIFT + C",
   hl.dsp.exec_cmd("noctalia msg panel-toggle clipboard")
 )
-
 hl.bind(
   mainMod .. " + SHIFT + N",
   hl.dsp.exec_cmd("noctalia msg panel-toggle control-center notifications")
 )
-
 hl.bind(
   mainMod .. " + SHIFT + A",
   hl.dsp.exec_cmd("noctalia msg screenshot-fullscreen")
 )
-
 hl.bind(
   mainMod .. " + CTRL + P",
   hl.dsp.exec_cmd(
     [[mkdir -p ~/Pictures/Screenshots && grim -g "$(slurp)" ~/Pictures/Screenshots/$(date +'%Y-%m-%d_%H-%M-%S').png]])
 )
-
 hl.bind(
   mainMod .. " + SHIFT + P",
   hl.dsp.exec_cmd("noctalia msg screenshot-annotate")
 )
-
 hl.bind(
   mainMod .. " + A",
   hl.dsp.exec_cmd("noctalia msg screenshot-region")
 )
-
 hl.bind(
   mainMod .. "+ SHIFT + X",
   hl.dsp.exec_cmd("noctalia msg settings-toggle")
 )
-
 hl.bind(
   mainMod .. " + Z",
   hl.dsp.exec_cmd("noctalia msg panel-toggle control-center")
 )
-
 hl.bind(
   mainMod .. " + Escape",
   hl.dsp.exec_cmd("wlogout -b 5 -c 12 -T 420 -B 420 -L 250 -R 250")
 )
-
-
 hl.bind(
   mainMod .. " + S",
   hl.dsp.exec_cmd("/home/econhead/.local/bin/sioyek --new-window")
@@ -80,8 +66,6 @@ hl.bind(
   mainMod .. "+ W",
   hl.dsp.exec_cmd("zapfast")
 )
-
-
 hl.bind(
   mainMod .. "+ M",
   hl.dsp.exec_cmd("spotifast")
@@ -136,6 +120,9 @@ for i = 1, 9 do
   hl.bind(mainMod .. " + " .. i, hl.dsp.focus({ workspace = i }))
   hl.bind(mainMod .. " + SHIFT + " .. i, hl.dsp.window.move({ workspace = i }))
 end
+
+hl.bind(mainMod .. " + 0", hl.dsp.focus({ workspace = 10 }))
+hl.bind(mainMod .. " + SHIFT + 0", hl.dsp.window.move({ workspace = 10 }))
 
 -- Example special workspace (scratchpad)
 hl.bind(mainMod .. " +CTRL + S", hl.dsp.workspace.toggle_special("magic"))

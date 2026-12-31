@@ -4,32 +4,16 @@ config_version = 20
 order = [ "default" ]
 
     [bar.default]
-    background_opacity = 0.74999998323619366
+    background_opacity = 0.24999999441206455
     border = "primary"
     capsule_padding = 5.0
-    center = [ "date", "bar", "clock" ]
-    contact_shadow = true
-    end = [
-        "bar_6",
-        "bar_4",
-        "cpu",
-        "ram",
-        "notifications",
-        "clipboard",
-        "volume",
-        "bluetooth",
-        "bar_5",
-        "network",
-        "battery",
-        "session"
-    ]
-    font_weight = 400
-    margin_ends = 0
-    padding = 0
-    position = "left"
-    radius_bottom_left = 0
-    radius_top_left = 0
-    start = [ "control-center", "bar_2", "group:g2", "workspaces", "media", "audio_visualizer", "soundcore" ]
+    center = [ "date", "bar_2", "clock" ]
+    end = [ "phone", "bar_6", "bar_5", "cpu", "ram", "battery", "clipboard", "notifications", "control-center" ]
+    font_weight = 700
+    margin_ends = 40
+    padding = 15
+    reserve_space = false
+    start = [ "workspaces", "media" ]
     thickness = 26
 
         [bar.default.dead_zone.actions]
@@ -39,38 +23,33 @@ order = [ "default" ]
 
         [bar.default.monitor.eDP-1]
 
-        [[bar.default.capsule_group]]
-        accordion = false
-        accordion_direction = "end"
-        border = "primary"
-        border_width = 0.0
-        enabled = false
-        fill = "surface_container"
-        id = "g2"
-        members = [ "wallpaper", "wallhaven", "mpvpaper" ]
-        opacity = 1.0
-        padding = 0.0
-
 [battery]
 warning_threshold = 25
 
-[[control_center.shortcuts]]
-type = "wifi"
+[control_center]
+sidebar = "full"
+sidebar_section = "none"
 
-[[control_center.shortcuts]]
-type = "bluetooth"
+    [control_center.calendar]
+    show_events_card = false
 
-[[control_center.shortcuts]]
-type = "notification"
+    [[control_center.shortcuts]]
+    type = "wifi"
 
-[[control_center.shortcuts]]
-type = "clipboard"
+    [[control_center.shortcuts]]
+    type = "bluetooth"
 
-[[control_center.shortcuts]]
-type = "icefish/phone-connect:tile"
+    [[control_center.shortcuts]]
+    type = "notification"
 
-[[control_center.shortcuts]]
-type = "noctalia/wallhaven:shortcut"
+    [[control_center.shortcuts]]
+    type = "clipboard"
+
+    [[control_center.shortcuts]]
+    type = "noctalia/wallhaven:shortcut"
+
+    [[control_center.shortcuts]]
+    type = "session"
 
 [desktop_widgets]
 schema_version = 2
@@ -98,7 +77,7 @@ reserve_space = false
 [hot_corners]
 enabled = true
 
-    [hot_corners.top_right]
+    [hot_corners.bottom_right]
     action = "window_switcher"
 
 [idle]
@@ -137,7 +116,8 @@ widget_order = [
     "lockscreen-login-box@eDP-1",
     "lockscreen-widget-0000000000000001",
     "lockscreen-widget-0000000000000002",
-    "lockscreen-login-box@Unknown-1"
+    "lockscreen-login-box@Unknown-1",
+    "lockscreen-login-box@WAYLAND-1"
 ]
 
     [lockscreen_widgets.grid]
@@ -168,6 +148,7 @@ widget_order = [
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
         show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
@@ -196,6 +177,36 @@ widget_order = [
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@WAYLAND-1"]
+    box_height = 196.0
+    box_width = 343.0
+    cx = 187.5
+    cy = 284.0
+    output = "WAYLAND-1"
+    placement_height = 466.0
+    placement_width = 375.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@WAYLAND-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
         show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
@@ -224,6 +235,7 @@ widget_order = [
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
         show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
@@ -277,7 +289,7 @@ panel_placement = "floating"
 [plugin_settings."gitgxldf1sh/proton-wireguard"]
 favorite_countries = [ "CH", "NL", "US", "UK", "JP" ]
 panel_placement = "floating"
-panel_position = "bottom_left"
+show_server = true
 
 [plugin_settings."icefish/phone-connect"]
 battery_display = "hidden"
@@ -303,12 +315,16 @@ download_dir = "/home/econhead/Pictures/wallpapers/aenami"
 panel_placement = "floating"
 traffic_monitoring = false
 
+[plugin_settings."vladikchi/nectarlink"]
+controls_placement = "floating"
+show_charging = false
+show_percentage = false
+
 [plugin_settings."yngwe/wallpaperCarousel"]
-wallpaperDirectory = "/home/econhead/Pictures/wallpapers/aenami"
+wallpaperDirectory = "/home/econhead/Pictures/wallpapers"
 
 [plugins]
 enabled = [
-    "icefish/phone-connect",
     "yngwe/wallpaperCarousel",
     "noctalia/bitwarden",
     "noctalia/timer",
@@ -318,6 +334,7 @@ enabled = [
     "gitgxldf1sh/proton-wireguard",
     "noctalia/wallpaper_depth",
     "sankity/soundcore-buds",
+    "vladikchi/nectarlink",
     "gcap0n1/f1"
 ]
 
@@ -382,40 +399,39 @@ source = "wallpaper"
 wallpaper_scheme = "m3-tonal-spot"
 
     [theme.templates]
-    builtin_ids = [ "btop", "gtk3", "gtk4", "hyprland", "kcolorscheme", "kitty", "qt" ]
+    builtin_ids = [ "btop", "cava", "gtk3", "gtk4", "hyprland", "kcolorscheme", "kitty", "luciole", "qt", "umbriel" ]
     community_ids = [ "qutebrowser", "discord" ]
 
 [wallpaper]
 directory = "/home/econhead/Pictures/wallpapers"
 
     [wallpaper.default]
-    path = "/home/econhead/Pictures/wallpapers/wallhaven-4dm67l_1920x1080.png"
+    path = "/home/econhead/Pictures/wallpapers/clouds.JPG"
 
     [wallpaper.last]
-    path = "/home/econhead/Pictures/wallpapers/wallhaven-4dm67l_1920x1080.png"
+    path = "/home/econhead/Pictures/wallpapers/clouds.JPG"
 
     [wallpaper.monitors.DP-1]
-    path = "/home/econhead/Pictures/wallpapers/wallhaven-4dm67l_1920x1080.png"
+    path = "/home/econhead/Pictures/wallpapers/clouds.JPG"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/econhead/Pictures/wallpapers/wallhaven-4dm67l_1920x1080.png"
+    path = "/home/econhead/Pictures/wallpapers/clouds.JPG"
 
 [widget.audio_visualizer]
+enabled = false
 scale = 1.5
 
 [widget.bar]
-capsule = true
+anchor = true
+capsule = false
 capsule_border = "primary"
+capsule_border_width = 0.5
 show_idle_on_horizontal = false
 type = "noctalia/timer:bar"
 
 [widget.bar_2]
-enabled = false
-scale = 1.1500000000000001
-type = "icefish/phone-connect:bar"
-
-[widget.bar_4]
-type = "icefish/phone-connect:bar"
+anchor = true
+type = "noctalia/timer:bar"
 
 [widget.bar_5]
 type = "gitgxldf1sh/proton-wireguard:bar"
@@ -423,26 +439,34 @@ type = "gitgxldf1sh/proton-wireguard:bar"
 [widget.bar_6]
 capsule = false
 capsule_radius = "auto"
-font_scale = 0.70000000000000007
+font_family = "Titan One"
+font_weight = 400
 type = "gcap0n1/f1:bar"
 
+[widget.bluetooth]
+enabled = false
+
 [widget.clock]
-anchor = true
-format = "{:%I:%M:%p}"
+font_family = "Titan One"
+font_weight = 400
+format = "{:%H:%M:%S}"
+scale = 1.25
 
 [widget.control-center]
 capsule = false
 capsule_border_width = 0.5
 capsule_padding = 1
-glyph = "function"
-icon_color = "secondary"
-scale = 1.4500000000000002
+glyph = "math-function"
+icon_color = "primary"
 
 [widget.cpu]
-capsule_padding = 10
+capsule = false
+capsule_padding = 0
+capsule_radius = "auto"
 
 [widget.date]
 font_scale = 0.90000000000000002
+format = "{:%a,%d %b}"
 
 [widget.launcher]
 enabled = false
@@ -450,7 +474,9 @@ enabled = false
 [widget.media]
 art_size = 25
 capsule = true
+capsule_opacity = 0.25
 hide_when_no_media = true
+max_length = 155
 rotate_album_art = true
 scale = 0.85000000000000009
 show_progress = true
@@ -460,8 +486,15 @@ title_scroll = "always"
 type = "noctalia/mpvpaper:mpvpaper"
 
 [widget.network]
+enabled = false
 font_scale = 0.90000000000000002
 show_label = false
+
+[widget.phone]
+capsule_border_width = 0.5
+capsule_padding = 0
+scale = 0.90000000000000002
+type = "vladikchi/nectarlink:phone"
 
 [widget.ram]
 font_scale = 0.90000000000000002
@@ -470,6 +503,7 @@ stat = "ram_pct"
 [widget.session]
 capsule = true
 capsule_border = "primary"
+capsule_padding = 4
 capsule_radius = "auto"
 enabled = false
 icon_color = "error"
@@ -496,5 +530,5 @@ type = "noctalia/wallhaven:wallhaven"
 active_pill_size = 1.5
 capsule_border = "primary"
 capsule_border_width = 0.0
-hide_when_empty = true
+labels_only_when_occupied = true
 max_label_chars = 2

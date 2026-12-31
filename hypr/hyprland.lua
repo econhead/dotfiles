@@ -27,7 +27,7 @@ hl.monitor({
 ---------------------
 
 local terminal    = "kitty"
-local fileManager = "dolphin"
+local fileManager = "luciole"
 local menu        = "noctalia msg panel-toggle launcher"
 
 -------------------------------
@@ -51,7 +51,7 @@ hl.env("QT_QPA_PLATFORMTHEME", "hyprqt6engine")
 hl.config({
   general = {
     gaps_in          = 3,
-    gaps_out         = { top = 33, right = 32, bottom = 33, left = 32, },
+    gaps_out         = { top = 40, right = 40, bottom = 40, left = 40, },
 
     border_size      = 1,
 
@@ -88,7 +88,7 @@ hl.config({
     blur             = {
       enabled  = true,
       size     = 3,
-      passes   = 4,
+      passes   = 3,
       vibrancy = 0.1696,
     },
   },
