@@ -87,6 +87,10 @@
 
 #==============================# Window state and layout #=====================================
 
+# Switch current workspace layout
+"Mod+Ctrl+S" = { action = "workspace-set-layout scrolling", repeat = false }
+"Mod+Ctrl+D" = { action = "workspace-set-layout dwindle", repeat = false }
+
 # Floating and pinning
 "Mod+V" = { action = "window-toggle-floating", repeat = false }
 "Mod+Shift+T" = { action = "window-focus-switch-floating", repeat = false }
