@@ -1,8 +1,8 @@
 #===================================# Keybinds #====================================
-[general]
-mod_key = "Alt"
 
 [keybinds]
+# Keybind cheatsheet
+"Mod+Shift+Slash" = { action = "cheatsheet-toggle", repeat = false }
 #==============================# Applications #=============================
 
 "Mod+T" = { action = "spawn kitty", repeat = false }
@@ -23,14 +23,20 @@ mod_key = "Alt"
 "Mod+Escape" = "spawn wlogout -b 5 -c 12 -T 420 -B 420 -L 250 -R 250"
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
 
-"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
-"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
-"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+
+"Mod+XF86MonBrightnessUp" = { action = "spawn brightnessctl -d kbd_backlight set 5%+", allow_when_locked = true }
+"Mod+XF86MonBrightnessDown" = { action = "spawn brightnessctl -d kbd_backlight set 5%-", allow_when_locked = true }
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up eDP-1 5", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down eDP-1 5", allow_when_locked = true }
+"XF86LaunchA" = { action = "overview-toggle", repeat = false }
+"XF86Search" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"XF86AudioMicMute" = { action = "spawn noctalia msg mic-mute", allow_when_locked = true, repeat = false }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
 "XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
 "XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
-"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
-"XF86MonBrightnessUp" = "spawn noctalia msg brightness-up eDP-1 5"
-"XF86MonBrightnessDown" = "spawn noctalia msg brightness-down eDP-1 5"
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
 
 #========================# Focus and movement #===================================
 
@@ -52,38 +58,6 @@ mod_key = "Alt"
 "Mod+Shift+J" = "window-swap-down"
 "Mod+Shift+K" = "window-swap-up"
 "Mod+Shift+L" = "window-swap-right"
-
-# Window state and layout
-"Mod+V" = { action = "window-toggle-floating", repeat = false }
-"Mod+Shift+T" = { action = "window-focus-switch-floating", repeat = false }
-"Mod+P" = { action = "window-toggle-pinned", repeat = false }
-"Mod+Shift+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
-"Mod+Ctrl+F" = { action = "window-toggle-fullscreen", repeat = false }
-"Mod+Shift+F" = { action = "window-toggle-maximize", repeat = false }
-"Super+Shift+F" = { action = "window-toggle-windowed-fullscreen", repeat = false }
-"Mod+R" = "window-cycle-primary-extent"
-"Super+Shift+R" = "window-cycle-primary-extent-back"
-"Mod+Minus" = "window-modify-primary-extent -0.02"
-"Mod+Equal" = "window-modify-primary-extent +0.02"
-"Mod+Ctrl+Minus" = "window-modify-secondary-extent -0.02"
-"Mod+Ctrl+Equal" = "window-modify-secondary-extent +0.02"
-"Mod+Comma" = "window-consume-left"
-"Mod+Period" = "window-consume-right"
-"Mod+Ctrl+Comma" = "window-consume-from-left"
-"Mod+Ctrl+Period" = "window-consume-from-right"
-
-# Needs layout.mode = "dwindle".
-
-"Mod+Ctrl+T" = "layout-toggle-split"
-"Mod+Ctrl+W" = { action = "column-toggle-tabbed", repeat = false }
-"Mod+WheelUp" = "window-focus-left"
-"Mod+WheelDown" = "window-focus-right"
-
-# Magnify the output under the pointer, following it.
-
-"Mod+Ctrl+WheelUp" = "zoom-in"
-"Mod+Ctrl+WheelDown" = "zoom-out"
-"Mod+O" = { action = "overview-toggle", repeat = false }
 
 #================================# Workspaces #======================================
 
@@ -110,13 +84,72 @@ mod_key = "Alt"
 "Mod+Tab" = "workspace-next"
 "Mod+Shift+Tab" = "workspace-previous"
 
+
+#==============================# Window state and layout #=====================================
+
+# Floating and pinning
+"Mod+V" = { action = "window-toggle-floating", repeat = false }
+"Mod+Shift+T" = { action = "window-focus-switch-floating", repeat = false }
+"Mod+P" = { action = "window-toggle-pinned", repeat = false }
+
+# Fullscreen and maximize
+"Mod+Shift+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
+"Mod+Ctrl+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+Shift+F" = { action = "window-toggle-maximize", repeat = false }
+"Mod+Alt+F" = { action = "window-toggle-windowed-fullscreen", repeat = false }
+
+# Switch between scrolling and dwindle
+"Mod+D" = { action = "workspace-set-layout toggle scrolling dwindle", repeat = false }
+
+# Width and height presets
+"Mod+R" = "window-cycle-primary-extent"
+"Mod+Ctrl+R" = "window-cycle-primary-extent-back"
+"Mod+Alt+R" = "window-cycle-secondary-extent"
+
+# Manual resizing
+"Mod+Minus" = "window-modify-primary-extent -0.02"
+"Mod+Equal" = "window-modify-primary-extent +0.02"
+"Mod+Ctrl+Minus" = "window-modify-secondary-extent -0.02"
+"Mod+Ctrl+Equal" = "window-modify-secondary-extent +0.02"
+
+# Consume and expel windows
+"Mod+Comma" = "window-consume-or-expel-left"
+"Mod+Period" = "window-consume-or-expel-right"
+"Mod+Ctrl+Comma" = "window-consume-from-left"
+"Mod+Ctrl+Period" = "window-consume-from-right"
+
+# Dwindle
+"Mod+Ctrl+T" = { action = "layout-toggle-split", repeat = false }
+
+# Scrolling
+"Mod+Ctrl+C" = { action = "column-center", repeat = false }
+"Mod+Ctrl+W" = { action = "column-toggle-tabbed", repeat = false }
+"Mod+Ctrl+H" = "column-focus-tab-previous"
+"Mod+Ctrl+L" = "column-focus-tab-next"
+
+# Mouse wheel navigation
+"Mod+WheelUp" = "window-focus-left"
+"Mod+WheelDown" = "window-focus-right"
+"Mod+Shift+WheelUp" = "layout-scroll-left"
+"Mod+Shift+WheelDown" = "layout-scroll-right"
+
+# Screen magnification
+"Mod+Ctrl+WheelUp" = "zoom-in"
+"Mod+Ctrl+WheelDown" = "zoom-out"
+"Mod+Ctrl+0" = "zoom-reset"
+
+# Overview
+"Mod+I" = { action = "overview-toggle", repeat = false }
+"Mod+Shift+I" = { action = "overview-toggle spread", repeat = false }
+
 #===============================# Scratchpad #=============================
 
-"Mod+Ctrl+S" = "scratchpad-toggle"
-"Mod+Shift+S" = "window-move-to-scratchpad"
-"Mod+Ctrl+Space" = "window-restore-from-scratchpad"
+"Mod+O" = "scratchpad-toggle"
+"Mod+Shift+O" = "window-move-to-scratchpad"
+"Mod+Ctrl+O" = "window-restore-from-scratchpad"
 
 #====================================# Noctalia #==============================
+
 "Mod+Z" = "spawn noctalia msg panel-toggle control-center"
 "Mod+Shift+C" = "spawn noctalia msg panel-toggle clipboard"
 "Mod+Shift+N" = "spawn noctalia msg panel-toggle control-center notifications"
@@ -125,7 +158,8 @@ mod_key = "Alt"
 "Mod+Shift+W" = "spawn noctalia msg plugin yngwe/wallpaperCarousel:service all toggle"
 "Mod+Shift+R" = "spawn noctalia msg plugin noctalia/screen_recorder:service all toggle"
 
-# Screenshots
+#=============================# Screenshots #========================================
+
 "Mod+A" = "spawn noctalia msg screenshot-region"
 "Mod+Shift+A" = "spawn noctalia msg screenshot-fullscreen"
 "Mod+Shift+P" = "spawn noctalia msg screenshot-annotate"

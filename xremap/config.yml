@@ -5,17 +5,17 @@ modmap:
         held: KEY_LEFTCTRL
         alone: KEY_ESC
         alone_timeout_millis: 200
-   
-  - name: Tab -> Alt when held, Tab when tapped
+
+  - name: Tab -> Left Command when held, Tab when tapped
     remap:
       KEY_TAB:
-        held: KEY_LEFTALT
+        held: KEY_LEFTMETA
         alone: KEY_TAB
-        alone_timeout_millis: 200     
+        alone_timeout_millis: 200
 
-  - name: Right Command -> Right Click
+  - name: Right Option -> Right Click
     remap:
-      KEY_RIGHTMETA:
+      KEY_RIGHTALT:
         skip_key_event: true
         press:
           - { press: BTN_RIGHT }

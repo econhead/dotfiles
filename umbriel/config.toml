@@ -17,12 +17,14 @@ mode = "1920x1080@100"
 position = [0, 0]
 scale = 1
 workspaces = ["1", "2", "3", "4", "5", "6", "7"]
+focus_at_startup = true
 
 [output.eDP-1]
 mode = "2560x1600@60"
 position = [1920, 40]
 scale = 1.6
 workspaces = ["8", "9"]
+focus_at_startup = false
 
 [appearance]
 prefer_no_csd = true
