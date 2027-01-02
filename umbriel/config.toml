@@ -21,7 +21,7 @@ focus_at_startup = true
 
 [output.eDP-1]
 mode = "2560x1600@60"
-position = [1920, 40]
+position = [-1600, 40]
 scale = 1.6
 workspaces = ["8", "9"]
 focus_at_startup = false
@@ -58,7 +58,7 @@ theme = "Bibata-Modern-Amber"
 size = 24
 
 [input.focus]
-follows_mouse = "sloppy"
+follows_mouse = "off"
 
 [layout]
 gap = 3
@@ -67,7 +67,7 @@ extent_presets = [0.333, 0.5, 0.667]
 
 [layout.struts]
 top = 40
-bottom = 40
+bottom = 50
 left = 40
 right = 40
 
@@ -111,7 +111,7 @@ default_pinned = true
 
 [[window_rule]]
 match.is_focused = true
-opacity = 1.0
+opacity = 0.9
 
 [[window_rule]]
 match.is_focused = false

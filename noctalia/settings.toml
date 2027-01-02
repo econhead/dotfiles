@@ -4,15 +4,13 @@ config_version = 20
 order = [ "default" ]
 
     [bar.default]
-    background_opacity = 0.24999999441206455
+    background_opacity = 0.4999999888241291
     border = "primary"
     capsule_padding = 5.0
     center = [ "date", "bar_2", "clock" ]
     end = [ "phone", "bar_6", "bar_5", "cpu", "ram", "battery", "clipboard", "notifications", "control-center" ]
     font_weight = 700
-    margin_ends = 40
     padding = 15
-    reserve_space = false
     start = [ "workspaces", "media" ]
     thickness = 26
 
@@ -25,6 +23,10 @@ order = [ "default" ]
 
 [battery]
 warning_threshold = 25
+
+[brightness]
+enable_ddcutil = true
+sync_all_monitors = true
 
 [control_center]
 sidebar = "full"
@@ -66,16 +68,19 @@ widget_order = []
     [desktop_widgets.widget]
 
 [dock]
-background_opacity = 0.4999999888241291
+background_opacity = 0.0
 border = "primary"
 cross_axis_padding = 0
-icon_size = 25
+enabled = true
+icon_shadow = true
+icon_size = 40
 item_spacing = 4
-launcher_icon = "math-function"
-launcher_position = "start"
-magnification = false
-position = "right"
+launcher_icon = "brand-apple"
+main_axis_padding = 15
+radius_bottom_left = 9
+radius_top_right = 9
 reserve_space = false
+show_instance_count = false
 
 [hot_corners]
 enabled = true
@@ -578,22 +583,22 @@ wallpaper_scheme = "m3-tonal-spot"
 
     [theme.templates]
     builtin_ids = [ "btop", "cava", "gtk3", "gtk4", "hyprland", "kcolorscheme", "kitty", "luciole", "qt", "umbriel" ]
-    community_ids = [ "qutebrowser", "discord", "qbittorrent" ]
+    community_ids = [ "spotifast", "qutebrowser", "discord", "zapfast", "qbittorrent" ]
 
 [wallpaper]
 directory = "/home/econhead/Pictures/wallpapers"
 
     [wallpaper.default]
-    path = "/home/econhead/Pictures/wallpapers/wolf.jpg"
+    path = "/home/econhead/Pictures/wallpapers/wallhaven-odegym_3582x2844.png"
 
     [wallpaper.last]
-    path = "/home/econhead/Pictures/wallpapers/wolf.jpg"
+    path = "/home/econhead/Pictures/wallpapers/wallhaven-odegym_3582x2844.png"
 
     [wallpaper.monitors.DP-1]
-    path = "/home/econhead/Pictures/wallpapers/wolf.jpg"
+    path = "/home/econhead/Pictures/wallpapers/wallhaven-odegym_3582x2844.png"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/econhead/Pictures/wallpapers/wolf.jpg"
+    path = "/home/econhead/Pictures/wallpapers/wallhaven-odegym_3582x2844.png"
 
 [widget.audio_visualizer]
 enabled = false
@@ -692,6 +697,9 @@ enable_scroll = false
 enabled = false
 hide_when_disconnected = false
 type = "sankity/soundcore-buds:soundcore"
+
+[widget.sysmon]
+stat = "disk_used"
 
 [widget.tray]
 enabled = false

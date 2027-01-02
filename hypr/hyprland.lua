@@ -1,7 +1,7 @@
 hl.on("hyprland.start", function()
   hl.exec_cmd("/home/econhead/.local/bin/noctalia-launch")
   -- hl.exec_cmd("systemctl --user start hyprpolkitagent.service")
-  hl.exec_cmd("systemctl --user start hypridle.service")
+  -- hl.exec_cmd("systemctl --user start hypridle.service")
   hl.dispatch(hl.dsp.focus({ workspace = "1" }))
 end)
 
